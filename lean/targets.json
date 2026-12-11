@@ -24,6 +24,30 @@
           "value": "本猜想考察一个顶点的所有相邻边等长，能否迫使无限正则树上满足运动方程的正边长解在全树只取一个长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest prime is two, which gives the cubic tree. The infinite line belongs to the separate result in Theorem Nine. Conjecture Three uses the full infinite graph with no boundary condition and requires positivity on each edge.",
+        "correspondence": {
+          "conclusion": "There exists a single real number such that every edge has that length. Strict positivity of this number follows from the edge hypothesis and the existence of edges in the regular tree.",
+          "correspondence": "The Lean graph and degree conditions give the source tree, adjacency guards restrict every length condition to edges, and the two nested neighbor quantifiers express equality of all incident lengths at the chosen vertex.",
+          "definitions": "Definition One and the opening of Section Three identify geodesic and assigned lengths for adjacent vertices on a tree. The two neighbor sums follow Equations Two dot Five and Two dot Four, respectively, and their ratios enter Equation Three dot One.",
+          "hypotheses": "The parameter is a prime natural number, the graph is an infinite tree with the specified common degree, and its assigned edge lengths are symmetric and strictly positive. The motion equation holds on every edge, and one vertex has all incident lengths equal.",
+          "reviewer": "site-review-fMrIe9KlQ686XJ3kd9YNzyd0ZOeO53cH0A7F_nGhq3w",
+          "scope": "Section Five states the problem without boundary conditions. Its first subsection treats the infinite line separately and uses a prime parameter for the regular tree. The odd-parameter constructions in the second subsection have their own hypotheses, and the separately numbered Conjecture Four explicitly concerns the cubic tree.",
+          "source_statement": "Conjecture Three on printed page thirty-two asks whether a positive solution of the tree equations on the infinite regular tree is constant if all edges incident to some vertex have equal lengths."
+        },
+        "dependencies": "The target uses the tree, degree and finite neighbor set definitions from Mathlib. Its algebraic dependencies are the reciprocal and reciprocal-square sums and the tree equation from the source paper.",
+        "domains": "Vertices form an infinite type carrying a locally finite simple tree with decidable adjacency. The degree parameter is prime and each degree is one more than that parameter. Edge values lie in the real numbers.",
+        "evidence": {
+          "audit_sha256": "e81392bb61a860bb5f0d6cdbfcaef02a7c14967c1876e88253b72d427d74e968",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc481b02c596e4c671033ed7abec216d9726868f0c95ffba90a50bcaad6f5a85"
+        },
+        "nonvacuity": "Infinite regular trees of the required degrees exist. A positive constant length assignment has positive neighbor sums, gives that same length for both endpoint ratios, satisfies the equation on each edge and has equal incident lengths at every vertex.",
+        "preparer": "site-publication-f956545285ec9bef884a8ae4051bb973bf4ba042",
+        "reviewer": "site-review-fMrIe9KlQ686XJ3kd9YNzyd0ZOeO53cH0A7F_nGhq3w",
+        "source_sha256": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220",
+        "target_digest": "7665288d90d0cbac6393add688e293702367f53885c7ac0413e995a1dc241198"
+      },
       "source": {
         "authors": [
           "An Huang",
@@ -37,7 +61,7 @@
         "revision": "f956545285ec9bef884a8ae4051bb973bf4ba042",
         "sha256": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7665288d90d0cbac6393add688e293702367f53885c7ac0413e995a1dc241198"
     }
   }

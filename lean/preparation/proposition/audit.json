@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime two gives degree three. Section Five treats the parameter one separately as the infinite line in Theorem Nine.",
+      "clause": "tree-domain",
+      "conclusion": "This clause fixes the domain of the implication whose consequent requires one common edge length for the whole tree.",
+      "definitions": "A simple connected acyclic graph is a tree. The infinite vertex type and common degree give a realization of the source regular tree.",
+      "dependencies": "Mathlib supplies the infinite type, simple graph, tree and degree definitions. Local finiteness and decidable adjacency allow finite neighbor sums.",
+      "hypotheses": "The type is infinite, the graph is locally finite with decidable adjacency, and it is a tree with degree one greater than the parameter at every vertex.",
+      "nonvacuity": "For every prime parameter the usual infinite branching construction gives a tree with the required degree, so this domain has realizations.",
+      "quantifiers": "The prime natural number and the choice of an infinite vertex type and graph are universal. The degree condition applies to every vertex.",
+      "scope_and_credit": "Section Three defines the regular tree and Section Five specifies the prime convention. Conjecture Three uses the general tree notation in the conjecture itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero or negative length on any edge violates the hypothesis. Pointwise strict positivity allows arbitrarily small positive edge lengths across the infinite tree.",
+      "clause": "edge-lengths",
+      "conclusion": "The global constant in the final statement is tested against this same assigned length on every edge of the tree.",
+      "definitions": "The assigned length is represented by a real function of ordered vertex pairs with equal values in both orientations of each undirected edge.",
+      "dependencies": "The paper uses undirected edges. Section Three identifies the geodesic length of an edge with its assigned length in the tree case.",
+      "hypotheses": "Each edge length is strictly positive. Values assigned to nonadjacent pairs are outside the edge hypotheses and all the sums and equations use edges.",
+      "nonvacuity": "Any positive constant assignment satisfies both symmetry and positivity. Each regular tree has edges on which these conditions can be tested.",
+      "quantifiers": "Every such edge assignment is considered and both its positivity and its symmetry are required on each adjacent pair of vertices.",
+      "scope_and_credit": "Definition One supplies the length convention and the authors explicitly require positivity on every edge in Conjecture Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no empty neighbor sums in the stipulated degree range. In particular the second sum is positive at every vertex.",
+      "clause": "neighbor-sums",
+      "conclusion": "These definitions supply the endpoint ratios in the prescribed motion equation and leave the local and global length assertions unchanged.",
+      "definitions": "The first sum uses reciprocal lengths and the second uses reciprocal squared lengths over the identical neighbor set. Their quotient defines the vertex ratio.",
+      "dependencies": "Equations Two dot Four and Two dot Five use geodesic lengths. The opening of Section Three justifies substituting the assigned lengths on the tree.",
+      "hypotheses": "Every vertex has finite positive degree, and each incident length is strictly positive, so the summands and the quotient have positive denominators.",
+      "nonvacuity": "On a positive constant assignment, both sums are positive and their quotient is the common edge length at every vertex.",
+      "quantifiers": "The two sums and their ratio are defined at every vertex. The index in each sum ranges over all neighbors of that vertex.",
+      "scope_and_credit": "These two finite sums are the definitions of Huang, Stoica, Xia and Zhong used throughout their tree equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section Five works on the whole infinite tree. The constant-boundary and asymptotic-boundary results from Section Three have separate conditions.",
+      "clause": "full-tree-motion-equation",
+      "conclusion": "A length assignment solves the equations precisely when the stated expression is zero on each edge. This is an antecedent of the conjectured implication.",
+      "definitions": "The reciprocal of the edge length multiplies the sum of the squared endpoint ratios. The two unsquared endpoint ratios are subtracted from that product.",
+      "dependencies": "The identity is Equation Three dot One, using the equality between geodesic and assigned lengths for adjacent vertices proved by the tree path property.",
+      "hypotheses": "All edges have positive length and both endpoint ratios exist. The equation is imposed throughout the infinite tree without a boundary condition.",
+      "nonvacuity": "At a positive constant length the endpoint ratios equal the edge length, and the product equals the sum of the two ratios on every edge.",
+      "quantifiers": "The equation is required for all adjacent pairs of vertices across the full infinite tree, including both orientations of every edge.",
+      "scope_and_credit": "The equation is attributed to the original paper at Equation Three dot One. Its global application follows the opening of Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs that repeat a neighbor satisfy a reflexive equality. Degree at least three ensures that genuine distinct neighbor pairs also occur.",
+      "clause": "local-equal-incidence",
+      "conclusion": "Existence of the vertex is the local antecedent from which the conjecture asserts equality of all edge lengths throughout the tree.",
+      "definitions": "The two edges have the chosen vertex in common. The two adjacency guards encode exactly membership in that vertex’s neighbor set.",
+      "dependencies": "This clause uses the graph adjacency relation and the assigned lengths. The equality applies to every incident edge, including the attachment edge at a branch root.",
+      "hypotheses": "The vertex with equal incident lengths is required in addition to symmetry, strict positivity and the equation on every edge.",
+      "nonvacuity": "Positive constant lengths give many witnesses. The documented cubic counterexample also has this equality at a branch vertex.",
+      "quantifiers": "There exists a vertex and, for that same vertex, equality applies to every pair of its neighbors.",
+      "scope_and_credit": "The original paper gives this condition in Conjecture Three. The separate Conjecture Four asserts cubic-tree constancy on all positive solutions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since each vertex has positive degree, the tree has an edge. The value of a common length is then uniquely determined and strictly positive.",
+      "clause": "global-common-length",
+      "conclusion": "Every edge length equals the one real witness. The implication has the affirmative direction stated as a question in the English and Chinese public text.",
+      "definitions": "The paper calls a setting constant when all its edges have one common length. The Lean conclusion expresses this with a single real witness.",
+      "dependencies": "The meaning of a constant solution comes from Section Three. The formal conclusion uses real equality and restricts its universal quantifier to adjacency.",
+      "hypotheses": "The existence of this common length is asserted under the prime-degree tree, positive lengths, global motion equation and local incidence conditions.",
+      "nonvacuity": "Positive constant settings exemplify the conclusion. The archived cubic witness shows that the antecedents can hold while the conclusion fails.",
+      "quantifiers": "One real number is chosen after the graph and the length assignment. That same number must work for every adjacent pair.",
+      "scope_and_credit": "The global conclusion and local antecedent are both due to the four authors of Conjecture Three. The later Trureturing dossier records the cubic counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc481b02c596e4c671033ed7abec216d9726868f0c95ffba90a50bcaad6f5a85",
+  "repository": "lean4human/L4H-20261211-205748-4E60-EqualIncidentLengthsForceConstantTreeLengths",
+  "reviewer_operation": "site-review-fMrIe9KlQ686XJ3kd9YNzyd0ZOeO53cH0A7F_nGhq3w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source and target cover the complete implication of Conjecture Three in the first arXiv version. The audit accounts for the prime parameter and infinite tree, symmetric strictly positive edge lengths, the reciprocal and reciprocal-square neighbor sums, the motion equation on the full tree, the existence of one equal-incidence vertex, and existence of a single length shared by every edge. The authors give the infinite line as a separate theorem and the cubic assertion without the local hypothesis as a separate conjecture. The dossier credits the subsequent mathematical counterexample.",
+  "source_digest": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220",
+  "target_id": "proposition"
+}
