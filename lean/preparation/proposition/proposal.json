@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each prime $q$, let $T_q$ be the infinite tree in which every vertex has degree $q+1$.",
+      "id": "tree-domain",
+      "lean_fragment": "∀ (q : ℕ), Nat.Prime q →\n    ∀ (V : Type) [Infinite V] (G : SimpleGraph V) [G.LocallyFinite] [DecidableRel G.Adj],\n      G.IsTree → (∀ i, G.degree i = q + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assign a strictly positive real length $\\ell_{ij}=\\ell_{ji}$ to each edge $i\\sim j$.",
+      "id": "edge-lengths",
+      "lean_fragment": "∀ ell : V → V → ℝ,\n      (∀ i j, G.Adj i j → ell i j = ell j i) →\n      (∀ i j, G.Adj i j → 0 < ell i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c_i=\\sum_{j\\sim i}\\frac{1}{\\ell_{ij}},\\qquad d_i=\\sum_{j\\sim i}\\frac{1}{\\ell_{ij}^{2}}.$$",
+      "id": "neighbor-sums",
+      "lean_fragment": "let c : V → ℝ := fun i => Finset.sum (G.neighborFinset i) (fun j => 1 / ell i j)\n      let d : V → ℝ := fun i => Finset.sum (G.neighborFinset i) (fun j => 1 / ell i j ^ 2)\n      let ratio : V → ℝ := fun i => c i / d i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree equation of motion on each edge $i\\sim j$ is\n\n$$\\frac{1}{\\ell_{ij}}\\left[\\left(\\frac{c_i}{d_i}\\right)^2+\\left(\\frac{c_j}{d_j}\\right)^2\\right]-\\frac{c_i}{d_i}-\\frac{c_j}{d_j}=0.$$\n\nThe equations hold on the full infinite tree with no boundary conditions.",
+      "id": "full-tree-motion-equation",
+      "lean_fragment": "(∀ i j, G.Adj i j →\n        (1 / ell i j) * (ratio i ^ 2 + ratio j ^ 2) - ratio i - ratio j = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a vertex $i$ for which $\\ell_{ij}=\\ell_{ik}$ for every pair of neighbors $j,k$ of $i$",
+      "id": "local-equal-incidence",
+      "lean_fragment": "(∃ i, ∀ j k, G.Adj i j → G.Adj i k → ell i j = ell i k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be a single real number $C$ such that $\\ell_{ij}=C$ on every edge of $T_q$?",
+      "id": "global-common-length",
+      "lean_fragment": "∃ C : ℝ, ∀ i j, G.Adj i j → ell i j = C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f956545285ec9bef884a8ae4051bb973bf4ba042",
+  "reading": {
+    "en": {
+      "contribution": "The target states the implication for every prime parameter and every corresponding infinite regular tree. It defines both neighbor sums and imposes the motion equation on each edge before stating the local hypothesis and the global conclusion.",
+      "credit": "An Huang, Bogdan Stoica, Xuyang Xia and Xiao Zhong posed Conjecture Three in the first arXiv version of their 2020 paper. Trureturing documented that its cubic tree counterexample for Conjecture Four also has equal incident lengths at a branch vertex.",
+      "motivation": "The conjecture asks whether equality of the incident lengths at a single vertex forces a positive solution of the tree equations of motion to have one edge length throughout an infinite regular tree with no boundary conditions.",
+      "statement": "For each prime $q$, let $T_q$ be the infinite tree in which every vertex has degree $q+1$. Assign a strictly positive real length $\\ell_{ij}=\\ell_{ji}$ to each edge $i\\sim j$. Suppose that the tree equations of motion hold on every edge and that there is a vertex $i$ for which $\\ell_{ij}=\\ell_{ik}$ for every pair of neighbors $j,k$ of $i$. Must there be a single real number $C$ such that $\\ell_{ij}=C$ on every edge of $T_q$?",
+      "title": "Equal incident lengths and constant solutions on regular trees"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个素数参数及相应的无限正则树量化，定义邻边长度倒数和与倒数平方和，逐边施加运动方程，再写出单点等长推出全树等长的命题。",
+      "credit": "An Huang、Bogdan Stoica、Xuyang Xia 与 Xiao Zhong 在二〇二〇年论文的 arXiv 第一版提出猜想三。Trureturing 记录了猜想四的三正则树反例，并指出该反例在一个分支顶点处的所有相邻边等长。",
+      "motivation": "这条猜想考察无限正则树上的局部等长能否推广到全树。边长逐边严格为正，运动方程在整棵树上成立，且没有边界条件。",
+      "statement": "对每个素数 $q$，令 $T_q$ 为每个顶点的度都等于 $q+1$ 的无限树。给每条边 $i\\sim j$ 赋予严格为正的实数长度 $\\ell_{ij}=\\ell_{ji}$。假设整棵树的每条边都满足树的运动方程，并且存在顶点 $i$，使得对 $i$ 的任意两个邻点 $j,k$ 都有 $\\ell_{ij}=\\ell_{ik}$。是否必存在同一个实数 $C$，使 $T_q$ 的每条边都满足 $\\ell_{ij}=C$？",
+      "title": "正则树上同一顶点的边等长与常值解猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205748-4E60-EqualIncidentLengthsForceConstantTreeLengths",
+  "review_scope": {
+    "boundary_cases": "The smallest prime is two, which gives the cubic tree. The infinite line belongs to the separate result in Theorem Nine. Conjecture Three uses the full infinite graph with no boundary condition and requires positivity on each edge.",
+    "correspondence": {
+      "conclusion": "There exists a single real number such that every edge has that length. Strict positivity of this number follows from the edge hypothesis and the existence of edges in the regular tree.",
+      "correspondence": "The Lean graph and degree conditions give the source tree, adjacency guards restrict every length condition to edges, and the two nested neighbor quantifiers express equality of all incident lengths at the chosen vertex.",
+      "definitions": "Definition One and the opening of Section Three identify geodesic and assigned lengths for adjacent vertices on a tree. The two neighbor sums follow Equations Two dot Five and Two dot Four, respectively, and their ratios enter Equation Three dot One.",
+      "hypotheses": "The parameter is a prime natural number, the graph is an infinite tree with the specified common degree, and its assigned edge lengths are symmetric and strictly positive. The motion equation holds on every edge, and one vertex has all incident lengths equal.",
+      "reviewer": "site-review-fMrIe9KlQ686XJ3kd9YNzyd0ZOeO53cH0A7F_nGhq3w",
+      "scope": "Section Five states the problem without boundary conditions. Its first subsection treats the infinite line separately and uses a prime parameter for the regular tree. The odd-parameter constructions in the second subsection have their own hypotheses, and the separately numbered Conjecture Four explicitly concerns the cubic tree.",
+      "source_statement": "Conjecture Three on printed page thirty-two asks whether a positive solution of the tree equations on the infinite regular tree is constant if all edges incident to some vertex have equal lengths."
+    },
+    "dependencies": "The target uses the tree, degree and finite neighbor set definitions from Mathlib. Its algebraic dependencies are the reciprocal and reciprocal-square sums and the tree equation from the source paper.",
+    "domains": "Vertices form an infinite type carrying a locally finite simple tree with decidable adjacency. The degree parameter is prime and each degree is one more than that parameter. Edge values lie in the real numbers.",
+    "nonvacuity": "Infinite regular trees of the required degrees exist. A positive constant length assignment has positive neighbor sums, gives that same length for both endpoint ratios, satisfies the equation on each edge and has equal incident lengths at every vertex.",
+    "preparer": "site-publication-f956545285ec9bef884a8ae4051bb973bf4ba042",
+    "reviewer": "site-review-fMrIe9KlQ686XJ3kd9YNzyd0ZOeO53cH0A7F_nGhq3w",
+    "source_sha256": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220",
+    "target_digest": "7665288d90d0cbac6393add688e293702367f53885c7ac0413e995a1dc241198"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "An Huang",
+      "Bogdan Stoica",
+      "Xuyang Xia",
+      "Xiao Zhong"
+    ],
+    "locator": "Section Five, Subsection Two, Conjecture Three, printed page thirty-two and PDF page thirty-three.",
+    "path": "README.md",
+    "prior_credit": "An Huang, Bogdan Stoica, Xuyang Xia and Xiao Zhong posed Conjecture Three. TruReTuring supplied the cubic tree construction for Conjecture Four and observed that at a branch vertex all incident lengths are equal. The same construction is a counterexample to Conjecture Three.",
+    "revision": "f956545285ec9bef884a8ae4051bb973bf4ba042",
+    "sha256": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220"
+  },
+  "source_digest": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220",
+  "sources": {
+    "README.md": {
+      "sha256": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ), Nat.Prime q →\n    ∀ (V : Type) [Infinite V] (G : SimpleGraph V) [G.LocallyFinite] [DecidableRel G.Adj],\n      G.IsTree → (∀ i, G.degree i = q + 1) → ∀ ell : V → V → ℝ,\n      (∀ i j, G.Adj i j → ell i j = ell j i) →\n      (∀ i j, G.Adj i j → 0 < ell i j) →\n      let c : V → ℝ := fun i => Finset.sum (G.neighborFinset i) (fun j => 1 / ell i j)\n      let d : V → ℝ := fun i => Finset.sum (G.neighborFinset i) (fun j => 1 / ell i j ^ 2)\n      let ratio : V → ℝ := fun i => c i / d i\n      (∀ i j, G.Adj i j →\n        (1 / ell i j) * (ratio i ^ 2 + ratio j ^ 2) - ratio i - ratio j = 0) →\n      (∃ i, ∀ j k, G.Adj i j → G.Adj i k → ell i j = ell i k) →\n      ∃ C : ℝ, ∀ i j, G.Adj i j → ell i j = C\n",
+    "state": "preparing",
+    "target_digest": "7665288d90d0cbac6393add688e293702367f53885c7ac0413e995a1dc241198"
+  },
+  "target_id": "proposition"
+}
