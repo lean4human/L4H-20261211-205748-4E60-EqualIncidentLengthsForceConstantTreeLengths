@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205748-4E60-EqualIncidentLengthsForceConstantTreeLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each prime $q$, let $T_q$ be the infinite tree in which every vertex has degree $q+1$. Assign a strictly positive real length $\\ell_{ij}=\\ell_{ji}$ to each edge $i\\sim j$. Suppose that the tree equations of motion hold on every edge and that there is a vertex $i$ for which $\\ell_{ij}=\\ell_{ik}$ for every pair of neighbors $j,k$ of $i$. Must there be a single real number $C$ such that $\\ell_{ij}=C$ on every edge of $T_q$?",
+          "title": "Equal incident lengths and constant solutions on regular trees",
+          "value": "This conjecture asks whether one vertex with equal incident lengths forces a positive solution of the tree equations of motion to have one length throughout an infinite regular tree."
+        },
+        "zh": {
+          "statement": "对每个素数 $q$，令 $T_q$ 为每个顶点的度都等于 $q+1$ 的无限树。给每条边 $i\\sim j$ 赋予严格为正的实数长度 $\\ell_{ij}=\\ell_{ji}$。假设整棵树的每条边都满足树的运动方程，并且存在顶点 $i$，使得对 $i$ 的任意两个邻点 $j,k$ 都有 $\\ell_{ij}=\\ell_{ik}$。是否必存在同一个实数 $C$，使 $T_q$ 的每条边都满足 $\\ell_{ij}=C$？",
+          "title": "正则树上同一顶点的边等长与常值解猜想",
+          "value": "本猜想考察一个顶点的所有相邻边等长，能否迫使无限正则树上满足运动方程的正边长解在全树只取一个长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "An Huang",
+          "Bogdan Stoica",
+          "Xuyang Xia",
+          "Xiao Zhong"
+        ],
+        "locator": "Section Five, Subsection Two, Conjecture Three, printed page thirty-two and PDF page thirty-three.",
+        "path": "README.md",
+        "prior_credit": "An Huang, Bogdan Stoica, Xuyang Xia and Xiao Zhong posed Conjecture Three. TruReTuring supplied the cubic tree construction for Conjecture Four and observed that at a branch vertex all incident lengths are equal. The same construction is a counterexample to Conjecture Three.",
+        "revision": "f956545285ec9bef884a8ae4051bb973bf4ba042",
+        "sha256": "af664b00a0d82f2b75e393ca980f6556411d970ba2f5f6e78fe905e48b41c220"
+      },
+      "state": "preparing",
+      "target_digest": "7665288d90d0cbac6393add688e293702367f53885c7ac0413e995a1dc241198"
+    }
+  }
 }
